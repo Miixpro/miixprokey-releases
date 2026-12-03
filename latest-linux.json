@@ -1,0 +1,10 @@
+{
+  "version": "0.9.4",
+  "notes": "The MiixKey Linux demo is now available for Ubuntu 24.04 LTS (x86-64). You can sign in to an SSH server from the OpenPGP page using your MiixKey authentication key. No GnuPG installation is required.\n\nWe expect to release the next Linux demo update in the next few days. We welcome your feedback.",
+  "platforms": {
+    "linux-x86_64": {
+      "url": "https://github.com/Miixpro/miixprokey-releases/releases/download/linux-v0.9.4/MiixKey_0.9.4_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUWFJSdnRpK2NUTVN4dUFQMkhTdWh2cFBYN21JUHFKZ0xHZnAyckg0eDhxbDFaS1RrOWVzY1ZwNUF5UWQ0cnFnWUM5aTFLMGtJLzVWb0RmWGpHZFl1clM2OTZ5ZGlHbFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzIyMzg2CWZpbGU6TWlpeEtleV8wLjkuNF9hbWQ2NC5kZWIKVzZ4Zi9WZEtKazM1SkExOUc1Vytpb0ljK1ZWSzhiU1pyREVDWnJxb2g5bU1yNWp1U3ZMbk1jdDhQK2ZXcXZzZHREWVpwS3F5TGcycVg1K0dLdCtFRFE9PQo="
+    }
+  }
+}

@@ -1,0 +1,53 @@
+name: Notify Discord about Linux releases
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: discord-linux-${{ github.event.release.id }}
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.repository == 'Miixpro/miixprokey-releases' && startsWith(github.event.release.tag_name, 'linux-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Announce Linux installer
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.error, urllib.request
+          if os.environ['GITHUB_RUN_ATTEMPT'] != '1':
+              raise SystemExit('Check the original delivery before retrying.')
+          with open(os.environ['GITHUB_EVENT_PATH']) as stream:
+              release = json.load(stream)['release']
+          tag = release['tag_name']
+          match = re.fullmatch(r'linux-v(\d+\.\d+\.\d+)', tag)
+          if release['draft'] or not match:
+              raise SystemExit('Expected a published Linux installer.')
+          version = match[1]
+          name = f'MiixKey_{version}_amd64.deb'
+          repo = 'https://github.com/Miixpro/miixprokey-releases'
+          url = f'{repo}/releases/download/{tag}/{name}'
+          if not any(a['state'] == 'uploaded' and a['size'] > 0 and a['name'] == name and a['browser_download_url'] == url for a in release['assets']):
+              raise SystemExit('The Linux installer is missing.')
+          webhook = os.environ['DISCORD_WEBHOOK_URL'].strip()
+          if not re.fullmatch(r'https://(?:discord\.com|discordapp\.com)/api/webhooks/\d+/[A-Za-z0-9_.-]+', webhook):
+              raise SystemExit('Check the Discord webhook configuration.')
+          payload = {'username': 'MiixKey Updates', 'allowed_mentions': {'parse': []}, 'embeds': [{
+              'title': release['name'] or f'MiixKey for Linux {version}',
+              'url': f'{repo}/releases/tag/{tag}', 'description': (release['body'] or '')[:3500],
+              'fields': [{'name': 'Ubuntu 24.04 LTS (x86-64)', 'value': f'[Download the Debian package]({url})'}]}]}
+          req = urllib.request.Request(webhook + '?wait=true', data=json.dumps(payload).encode(),
+              headers={'Content-Type':'application/json','User-Agent':'MiixKey-Linux-Updates'})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  msg = json.load(response)
+          except (urllib.error.URLError, TimeoutError, ValueError):
+              raise SystemExit('Delivery unconfirmed. Check Discord before sending again.') from None
+          if not str(msg.get('id','')).isdigit() or not str(msg.get('channel_id','')).isdigit():
+              raise SystemExit('Discord did not confirm a message.')
+          print('Discord confirmed message', msg['id'], 'in channel', msg['channel_id'])
+          PY

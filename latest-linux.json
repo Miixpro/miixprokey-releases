@@ -1,10 +1,10 @@
 {
-  "version": "0.9.4",
-  "notes": "The MiixKey Linux demo is now available for Ubuntu 24.04 LTS (x86-64). You can sign in to an SSH server from the OpenPGP page using your MiixKey authentication key. No GnuPG installation is required.\n\nWe expect to release the next Linux demo update in the next few days. We welcome your feedback.",
+  "version": "0.9.5",
+  "notes": "Fixed a Linux time-sync issue that could leave **Synchronize device time** unavailable after USB NCM was enabled.\n\nWith USB NCM enabled and USB Mode turned off, the app now prepares the MiixKey USB network connection automatically. Open **Device & Recovery** and select **Synchronize device time** when ready. **Check connection** remains available. You do not need to select or enter an IP address.\n\nTested on Ubuntu 24.04 LTS (x86-64) with both supported MiixKey hardware versions.",
   "platforms": {
     "linux-x86_64": {
-      "url": "https://github.com/Miixpro/miixprokey-releases/releases/download/linux-v0.9.4/MiixKey_0.9.4_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUWFJSdnRpK2NUTVN4dUFQMkhTdWh2cFBYN21JUHFKZ0xHZnAyckg0eDhxbDFaS1RrOWVzY1ZwNUF5UWQ0cnFnWUM5aTFLMGtJLzVWb0RmWGpHZFl1clM2OTZ5ZGlHbFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzIyMzg2CWZpbGU6TWlpeEtleV8wLjkuNF9hbWQ2NC5kZWIKVzZ4Zi9WZEtKazM1SkExOUc1Vytpb0ljK1ZWSzhiU1pyREVDWnJxb2g5bU1yNWp1U3ZMbk1jdDhQK2ZXcXZzZHREWVpwS3F5TGcycVg1K0dLdCtFRFE9PQo="
+      "url": "https://github.com/Miixpro/miixprokey-releases/releases/download/linux-v0.9.5/MiixKey_0.9.5_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUWFJSdnRpK2NUTWJDV0ZCRXVvSE13MFJpaTRIVTFDeFlNTG0xUVhiZVgySVc3MlpOQmdvRDRFbm4vYnhpcHM1ZXdkaGlPRVcxYW4yV1hpOU55SDBXK05DR2pRM1NsVmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDAwMDE4CWZpbGU6TWlpeEtleV8wLjkuNV9hbWQ2NC5kZWIKS3BUS2JUekt6Um94Nk9oT2VRNGxuWGQyQVdGUDZUSjI5WVp0SmNQUWlKS243QTZsOFlZdHdLbTFlSHpXNkhwU0JYTGE1TkpSc0hpbm53d1dVYW1uRGc9PQo="
     }
   }
 }
